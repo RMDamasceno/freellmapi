@@ -226,6 +226,17 @@ Every generator supports `--dry-run`, creates a timestamped backup before changi
 
 FreeLLMAPI is local-first and single-user by design. Your provider keys stay in your SQLite database, encrypted at rest, and requests go from your machine to the upstream providers you enabled.
 
+### MoneyPrinterTurbo in Docker
+
+The Docker Compose setup also joins a private bridge network named `mpt-llm-network`.
+If MoneyPrinterTurbo joins that same external network, configure its OpenAI-compatible
+base URL as `http://freellmapi:3001/v1`, with your unified API key and model `auto`.
+Use the container's internal port `3001`; the host-published port (for example
+`31415`) is intended for applications running directly on the host, not for
+peer containers. Start FreeLLMAPI first so its Compose project creates the shared
+network before starting MoneyPrinterTurbo.
+
+
 ## Languages
 
 The dashboard ships in **60 languages** (the desktop tray menu in 6). The UI

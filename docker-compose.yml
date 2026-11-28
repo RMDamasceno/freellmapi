@@ -21,6 +21,13 @@ services:
     # host (PROXY_URL=http://host.docker.internal:7890) fails to resolve.
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    # Private bridge shared with MoneyPrinterTurbo. It can reach the internal
+    # API port directly without exposing the service to the host LAN.
+    networks:
+      default: {}
+      mpt-llm:
+        aliases:
+          - freellmapi
     restart: unless-stopped
     healthcheck:
       test:
@@ -37,3 +44,8 @@ services:
 
 volumes:
   freellmapi-data:
+
+networks:
+  default: {}
+  mpt-llm:
+    name: mpt-llm-network
